@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <!-- Viewport meta tag for responsive mobile, tablet, and desktop rendering -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- CUSTOMIZE: Update the page title with your name and role -->
+  <title>Alex Morgan — Full-Stack Developer &amp; Engineer</title>
+
+  <!-- Load Inter font and Tailwind CSS via CDN -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configure Tailwind theme tokens for typography and slate/navy/indigo palette -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#1e1b4b',
+            },
+            navy: {
+              800: '#1e293b',
+              900: '#0f172a',
+              950: '#020617',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle dot-grid accent for the hero banner */
+    .hero-grid-pattern {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Smooth skill bar transition on reveal/load */
+    .skill-fill {
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900 overflow-x-hidden">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header id="top" class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- CUSTOMIZE: Brand / Name logo link -->
+      <a href="#hero" class="flex items-center gap-2.5 text-navy-900 font-bold text-lg tracking-tight hover:text-indigo-600 transition-colors">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-navy-900 text-white text-sm font-bold shadow-sm">
+          AM
+        </span>
+        <span>Alex Morgan</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 lg:gap-2 text-sm font-medium text-slate-600">
+        <a href="#hero" class="nav-link px-3 py-2 rounded-lg hover:text-indigo-600 hover:bg-indigo-50/70 transition-colors">Home</a>
+        <a href="#about" class="nav-link px-3 py-2 rounded-lg hover:text-indigo-600 hover:bg-indigo-50/70 transition-colors">About</a>
+        <a href="#resume" class="nav-link px-3 py-2 rounded-lg hover:text-indigo-600 hover:bg-indigo-50/70 transition-colors">Resume</a>
+        <a href="#projects" class="nav-link px-3 py-2 rounded-lg hover:text-indigo-600 hover:bg-indigo-50/70 transition-colors">Projects</a>
+        <a href="#contact" class="nav-link ml-2 px-4 py-2 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition-colors">Contact</a>
+      </nav>
+
+      <!-- Mobile Menu Toggle Button -->
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition-colors"
+      >
+        <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Collapsible Navigation Drawer -->
+    <div id="mobileMenu" class="md:hidden hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
+      <a href="#hero" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">Home</a>
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">About Me</a>
+      <a href="#resume" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">Resume</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">Projects</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 text-center mt-2">Contact Me</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 1. HERO BANNER ==================== -->
+    <section id="hero" class="relative bg-navy-950 text-white hero-grid-pattern overflow-hidden">
+      <!-- Ambient indigo glow -->
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[36rem] h-[20rem] rounded-full bg-indigo-600/20 blur-3xl"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Hero Copy -->
+          <div class="lg:col-span-8 space-y-6 text-center lg:text-left">
+            <!-- CUSTOMIZE: Availability badge -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-200 text-xs sm:text-sm font-medium">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Available for Full-Time Roles &amp; Select Consulting
+            </div>
+
+            <!-- CUSTOMIZE: Your Name & Headline -->
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+              Hi, I&rsquo;m <span class="text-indigo-400">Alex Morgan</span>
+            </h1>
+
+            <!-- CUSTOMIZE: Your Role & Value Proposition -->
+            <p class="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              Senior Full-Stack Software Engineer building fast, accessible web applications, resilient distributed APIs, and clean user interfaces.
+            </p>
+
+            <!-- Primary CTA Buttons -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
+              <a href="#projects" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-indigo-950/50 transition-all">
+                View Projects
+              </a>
+              <a href="#resume" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm sm:text-base transition-all">
+                Explore Resume
+              </a>
+              <a href="#contact" class="px-6 py-3 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 font-medium text-sm sm:text-base transition-all">
+                Get in Touch &rarr;
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Profile Card / Avatar -->
+          <div class="lg:col-span-4 flex justify-center">
+            <div class="w-full max-w-xs sm:max-w-sm rounded-3xl bg-navy-900/90 border border-slate-800 p-6 shadow-2xl">
+              <div class="flex flex-col items-center text-center">
+                <!-- CUSTOMIZE: Replace image URL with your own photo or keep placeholder fallback -->
+                <img
+                  src="https://placehold.co/240x240/1e293b/e0e7ff?text=AM"
+                  onerror="this.onerror=null;this.src='https://placehold.co/240x240/1e293b/e0e7ff?text=Profile';"
+                  alt="Alex Morgan portrait placeholder"
+                  class="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl object-cover ring-4 ring-indigo-500/30 mb-4"
+                />
+                <h2 class="text-lg font-bold text-white">Alex Morgan</h2>
+                <p class="text-sm text-indigo-300 font-medium">Full-Stack Engineer &bull; React &amp; Node.js</p>
+
+                <!-- CUSTOMIZE: Quick highlight stats -->
+                <div class="grid grid-cols-3 gap-2 w-full mt-5 pt-5 border-t border-slate-800 text-center">
+                  <div>
+                    <div class="text-lg font-bold text-white">6+</div>
+                    <div class="text-[11px] text-slate-400 uppercase tracking-wider">Years Exp</div>
+                  </div>
+                  <div>
+                    <div class="text-lg font-bold text-white">28</div>
+                    <div class="text-[11px] text-slate-400 uppercase tracking-wider">Shipped Apps</div>
+                  </div>
+                  <div>
+                    <div class="text-lg font-bold text-white">99.9%</div>
+                    <div class="text-[11px] text-slate-400 uppercase tracking-wider">Uptime</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ABOUT ME & SKILLS ==================== -->
+    <section id="about" class="py-16 sm:py-24 bg-white border-b border-slate-200/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="max-w-2xl mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-indigo-600">About Me</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-navy-900 tracking-tight">
+            Crafting thoughtful software from idea to production
+          </h2>
+          <!-- CUSTOMIZE: Your personal summary -->
+          <p class="mt-4 text-slate-600 leading-relaxed">
+            I&rsquo;m a product-minded software engineer with experience architecting cloud-native web platforms, design systems, and data-driven dashboards. I care deeply about performance, developer ergonomics, and clear communication across cross-functional teams.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Left Column: Metadata List -->
+          <div class="lg:col-span-5 bg-slate-50 border border-slate-200/90 rounded-2xl p-6 sm:p-7">
+            <h3 class="text-base font-bold text-navy-900 mb-5 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+              Profile Details
+            </h3>
+
+            <!-- CUSTOMIZE: Personal / professional metadata items -->
+            <dl class="divide-y divide-slate-200/80 text-sm">
+              <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                <dt class="font-medium text-slate-500">Full Name</dt>
+                <dd class="font-semibold text-navy-900">Alex Morgan</dd>
+              </div>
+              <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                <dt class="font-medium text-slate-500">Role</dt>
+                <dd class="font-semibold text-navy-900">Senior Full-Stack Developer</dd>
+              </div>
+              <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                <dt class="font-medium text-slate-500">Location</dt>
+                <dd class="font-semibold text-navy-900">Seattle, WA (Remote Friendly)</dd>
+              </div>
+              <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                <dt class="font-medium text-slate-500">Email</dt>
+                <dd class="font-semibold text-indigo-600">
+                  <a href="mailto:alex.morgan@example.com" class="hover:underline">alex.morgan@example.com</a>
+                </dd>
+              </div>
+              <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                <dt class="font-medium text-slate-500">Languages</dt>
+                <dd class="font-semibold text-navy-900">English (Native), Spanish</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Right Column: Skill Progress Bars (Populated & Animated via JS) -->
+          <div class="lg:col-span-7 bg-slate-50 border border-slate-200/90 rounded-2xl p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="text-base font-bold text-navy-900 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+                Core Technical Skills
+              </h3>
+              <span class="text-xs text-slate-500">Self-assessed proficiency</span>
+            </div>
+
+            <div id="skillsContainer" class="space-y-5">
+              <!-- Skill progress bars rendered dynamically from SKILLS_DATA in script -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RESUME (EXPERIENCE, CERTIFICATIONS, EDUCATION) ==================== -->
+    <section id="resume" class="py-16 sm:py-24 bg-slate-50 border-b border-slate-200/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="max-w-2xl mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-indigo-600">Resume</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-navy-900 tracking-tight">
+            Experience, Certifications &amp; Education
+          </h2>
+          <p class="mt-3 text-slate-600">
+            A concise overview of my career progression, industry credentials, and academic foundation.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <!-- Work Experience (7 Cols) -->
+          <div class="lg:col-span-7 space-y-6">
+            <h3 class="text-xl font-bold text-navy-900 flex items-center gap-2.5">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 text-sm font-bold">01</span>
+              Work Experience
+            </h3>
+
+            <!-- CUSTOMIZE: Experience Item 1 -->
+            <article class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-xs hover:border-indigo-200 transition-colors">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 class="text-lg font-bold text-navy-900">Senior Full-Stack Engineer</h4>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700">2023 &ndash; Present</span>
+              </div>
+              <p class="text-sm font-medium text-slate-500 mt-1">Northwind Cloud Systems &bull; Seattle, WA</p>
+              <ul class="mt-4 space-y-2 text-sm text-slate-600 list-disc list-inside">
+                <li>Led frontend architecture for a multi-tenant analytics portal serving 45k+ daily active users.</li>
+                <li>Reduced API p95 response latency by 38% via query indexing and Redis caching layers.</li>
+                <li>Mentored 4 junior engineers through code reviews, RFCs, and pair-programming sessions.</li>
+              </ul>
+            </article>
+
+            <!-- CUSTOMIZE: Experience Item 2 -->
+            <article class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-xs hover:border-indigo-200 transition-colors">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 class="text-lg font-bold text-navy-900">Software Engineer</h4>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700">2020 &ndash; 2023</span>
+              </div>
+              <p class="text-sm font-medium text-slate-500 mt-1">Harborline Commerce &bull; Hybrid</p>
+              <ul class="mt-4 space-y-2 text-sm text-slate-600 list-disc list-inside">
+                <li>Built checkout and subscription billing workflows using TypeScript, React, and Node.js.</li>
+                <li>Automated CI/CD pipelines and end-to-end test suites, cutting release regressions in half.</li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- Certifications & Education (5 Cols) -->
+          <div class="lg:col-span-5 space-y-8">
+            <!-- Certifications -->
+            <div class="space-y-4">
+              <h3 class="text-xl font-bold text-navy-900 flex items-center gap-2.5">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 text-sm font-bold">02</span>
+                Certifications
+              </h3>
+
+              <!-- CUSTOMIZE: Certifications list -->
+              <div class="bg-white rounded-2xl border border-slate-200/90 p-5 space-y-4">
+                <div class="border-b border-slate-100 pb-3.5">
+                  <div class="font-semibold text-navy-900 text-sm sm:text-base">AWS Certified Solutions Architect &ndash; Associate</div>
+                  <div class="text-xs text-slate-500 mt-0.5">Amazon Web Services &bull; Issued 2024</div>
+                </div>
+                <div>
+                  <div class="font-semibold text-navy-900 text-sm sm:text-base">Certified Kubernetes Application Developer (CKAD)</div>
+                  <div class="text-xs text-slate-500 mt-0.5">Cloud Native Computing Foundation &bull; Issued 2023</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Education -->
+            <div class="space-y-4">
+              <h3 class="text-xl font-bold text-navy-900 flex items-center gap-2.5">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 text-sm font-bold">03</span>
+                Education
+              </h3>
+
+              <!-- CUSTOMIZE: Education details -->
+              <div class="bg-white rounded-2xl border border-slate-200/90 p-5">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h4 class="font-bold text-navy-900 text-sm sm:text-base">B.S. in Computer Science</h4>
+                  <span class="text-xs font-medium text-indigo-600">2016 &ndash; 2020</span>
+                </div>
+                <p class="text-sm text-slate-600 mt-1">University of Washington</p>
+                <p class="text-xs text-slate-500 mt-2">
+                  Focus areas: Distributed Systems, Human-Computer Interaction, and Database Internals.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. PROJECTS SHOWCASE (WITH INTERACTIVE FILTER) ==================== -->
+    <section id="projects" class="py-16 sm:py-24 bg-white border-b border-slate-200/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-indigo-600">Portfolio</span>
+            <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-navy-900 tracking-tight">
+              Selected Projects
+            </h2>
+            <p class="mt-2 text-slate-600 max-w-xl">
+              Filter by category to explore web applications, backend tools, and open-source utilities.
+            </p>
+          </div>
+
+          <!-- Interactive Category Filter Buttons -->
+          <div id="projectFilters" role="group" aria-label="Filter projects by category" class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-xs transition-all">
+              All
+            </button>
+            <button type="button" data-filter="web" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+              Web Apps
+            </button>
+            <button type="button" data-filter="backend" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+              APIs &amp; Backend
+            </button>
+            <button type="button" data-filter="tools" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+              Developer Tools
+            </button>
+          </div>
+        </div>
+
+        <!-- Projects Grid (Populated via JS from PROJECTS_DATA) -->
+        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Project cards rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. CONTACT SECTION ==================== -->
+    <section id="contact" class="py-16 sm:py-24 bg-slate-50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-indigo-600">Contact</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-navy-900 tracking-tight">
+            Let&rsquo;s build something together
+          </h2>
+          <p class="mt-3 text-slate-600">
+            Have a role, project idea, or technical question? Send a note below or reach out directly through my channels.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+          <!-- Contact Details & Social Links (5 Cols) -->
+          <div class="lg:col-span-5 bg-navy-900 text-white rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+            <div class="space-y-6">
+              <div>
+                <h3 class="text-lg font-bold">Direct Contact</h3>
+                <p class="text-sm text-slate-300 mt-1">I typically respond within one business day.</p>
+              </div>
+
+              <!-- CUSTOMIZE: Your contact details -->
+              <div class="space-y-4 text-sm">
+                <div class="flex items-start gap-3">
+                  <span class="mt-0.5 inline-flex items-center justify-center w-8 h-8 rounded-lg bg-white/10 text-indigo-300 shrink-0">
+                    @
+                  </span>
+                  <div>
+                    <div class="text-slate-400 text-xs">Email</div>
+                    <a href="mailto:alex.morgan@example.com" class="font-medium text-white hover:text-indigo-300">
+                      alex.morgan@example.com
+                    </a>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <span class="mt-0.5 inline-flex items-center justify-center w-8 h-8 rounded-lg bg-white/10 text-indigo-300 shrink-0">
+                    #
+                  </span>
+                  <div>
+                    <div class="text-slate-400 text-xs">Location</div>
+                    <div class="font-medium text-white">Seattle, Washington, USA</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CUSTOMIZE: Social profile links -->
+            <div class="pt-8 mt-8 border-t border-slate-800">
+              <div class="text-xs uppercase tracking-wider text-slate-400 mb-3">Social Profiles</div>
+              <div class="flex flex-wrap gap-2.5">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-indigo-600 text-xs sm:text-sm font-medium transition-colors">
+                  GitHub
+                </a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-indigo-600 text-xs sm:text-sm font-medium transition-colors">
+                  LinkedIn
+                </a>
+                <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-indigo-600 text-xs sm:text-sm font-medium transition-colors">
+                  X / Twitter
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Contact Form (7 Cols) -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs">
+            <form id="contactForm" class="space-y-5" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="senderName" class="block text-sm font-medium text-slate-700 mb-1.5">Your Name</label>
+                  <input
+                    id="senderName"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="Jordan Taylor"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  />
+                </div>
+                <div>
+                  <label for="senderEmail" class="block text-sm font-medium text-slate-700 mb-1.5">Email Address</label>
+                  <input
+                    id="senderEmail"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="jordan@company.com"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="senderSubject" class="block text-sm font-medium text-slate-700 mb-1.5">Subject</label>
+                <input
+                  id="senderSubject"
+                  name="subject"
+                  type="text"
+                  placeholder="Project inquiry or engineering opportunity"
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                />
+              </div>
+
+              <div>
+                <label for="senderMessage" class="block text-sm font-medium text-slate-700 mb-1.5">Message</label>
+                <textarea
+                  id="senderMessage"
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Tell me a little about what you're working on..."
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                ></textarea>
+              </div>
+
+              <!-- Status / Feedback Banner (replaces alert()) -->
+              <div id="formFeedback" role="status" aria-live="polite" class="hidden rounded-xl px-4 py-3 text-sm font-medium"></div>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+                <button
+                  type="submit"
+                  class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-xs transition-colors"
+                >
+                  Send Message
+                </button>
+                <button
+                  type="button"
+                  id="copyEmailBtn"
+                  class="text-xs sm:text-sm font-medium text-slate-600 hover:text-indigo-600 underline underline-offset-4 transition-colors"
+                >
+                  Copy email address
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 6. CLEAN FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-200/80 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+      <!-- CUSTOMIZE: Footer copyright name -->
+      <p>&copy; <span id="copyrightYear">2026</span> Alex Morgan. All rights reserved.</p>
+      <div class="flex items-center gap-6">
+        <a href="#about" class="hover:text-indigo-600 transition-colors">About</a>
+        <a href="#projects" class="hover:text-indigo-600 transition-colors">Projects</a>
+        <a href="#top" class="hover:text-indigo-600 transition-colors">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CLIENT-SIDE DATA & INTERACTIVITY ==================== -->
+  <script>
+    /**
+     * CUSTOMIZE: Update SKILLS_DATA with your own skills and proficiency percentages (0-100).
+     */
+    const SKILLS_DATA = [
+      { name: 'JavaScript / TypeScript', level: 92, tag: 'Frontend & Backend' },
+      { name: 'React & Tailwind CSS', level: 90, tag: 'UI Engineering' },
+      { name: 'Node.js & REST / GraphQL APIs', level: 86, tag: 'Backend Services' },
+      { name: 'PostgreSQL & Redis', level: 82, tag: 'Data & Caching' },
+      { name: 'Docker & Cloud (AWS)', level: 78, tag: 'DevOps & Cloud' },
+    ];
+
+    /**
+     * CUSTOMIZE: Update PROJECTS_DATA with your own projects.
+     * Categories supported by filter buttons: 'web', 'backend', 'tools'.
+     */
+    const PROJECTS_DATA = [
+      {
+        title: 'PulseMetrics Dashboard',
+        category: 'web',
+        categoryLabel: 'Web App',
+        summary: 'Real-time product telemetry workspace with customizable widgets, keyboard shortcuts, and CSV exports.',
+        tech: ['React', 'TypeScript', 'Tailwind CSS'],
+        demoUrl: '#projects',
+        repoUrl: 'https://github.com',
+      },
+      {
+        title: 'RateGuard API Gateway',
+        category: 'backend',
+        categoryLabel: 'API & Backend',
+        summary: 'Token-bucket rate limiter and webhook dispatcher engineered for high-throughput microservice traffic.',
+        tech: ['Node.js', 'Redis', 'PostgreSQL'],
+        demoUrl: '#projects',
+        repoUrl: 'https://github.com',
+      },
+      {
+        title: 'EnvCheck CLI',
+        category: 'tools',
+        categoryLabel: 'Developer Tool',
+        summary: 'Zero-dependency command-line utility that validates environment variables against project schemas before deploy.',
+        tech: ['TypeScript', 'Node CLI', 'JSON Schema'],
+        demoUrl: '#projects',
+        repoUrl: 'https://github.com',
+      },
+      {
+        title: 'DocuFlow Knowledge Hub',
+        category: 'web',
+        categoryLabel: 'Web App',
+        summary: 'Clean documentation and sprint-notes portal with instant client-side search and structured templates.',
+        tech: ['HTML5', 'Tailwind CSS', 'JavaScript'],
+        demoUrl: '#projects',
+        repoUrl: 'https://github.com',
+      },
+      {
+        title: 'EventRelay Queue Worker',
+        category: 'backend',
+        categoryLabel: 'API & Backend',
+        summary: 'Idempotent background job processor with exponential backoff retries and dead-letter queue inspection.',
+        tech: ['Node.js', 'Docker', 'Webhooks'],
+        demoUrl: '#projects',
+        repoUrl: 'https://github.com',
+      },
+      {
+        title: 'SnippetVault Extension',
+        category: 'tools',
+        categoryLabel: 'Developer Tool',
+        summary: 'Lightweight browser popup for saving, tagging, and copying frequently used SQL and shell snippets.',
+        tech: ['JavaScript', 'CSS', 'Browser APIs'],
+        demoUrl: '#projects',
+        repoUrl: 'https://github.com',
+      },
+    ];
+
+    /**
+     * Renders skill progress bars inside #skillsContainer and animates their widths.
+     */
+    function renderSkills() {
+      const container = document.getElementById('skillsContainer');
+      if (!container) return;
+
+      try {
+        container.innerHTML = SKILLS_DATA.map((skill) => {
+          const safeLevel = Math.max(0, Math.min(100, Number(skill.level) || 0));
+          return `
+            <div>
+              <div class="flex items-center justify-between text-sm mb-1.5">
+                <div class="font-semibold text-navy-900">
+                  ${escapeHtml(skill.name)}
+                  <span class="ml-2 text-xs font-normal text-slate-500">${escapeHtml(skill.tag)}</span>
+                </div>
+                <span class="font-semibold text-indigo-600">${safeLevel}%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
+                <div
+                  class="skill-fill h-full rounded-full bg-indigo-600"
+                  style="width: 0%"
+                  data-target-width="${safeLevel}%"
+                ></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Trigger smooth width animation shortly after DOM insertion
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            container.querySelectorAll('.skill-fill').forEach((bar) => {
+              bar.style.width = bar.getAttribute('data-target-width') || '0%';
+            });
+          }, 80);
+        });
+      } catch (err) {
+        container.innerHTML = '<p class="text-sm text-rose-600">Unable to display skills at this moment.</p>';
+      }
+    }
+
+    /**
+     * Renders project cards matching the selected category filter.
+     * @param {string} filter - 'all' | 'web' | 'backend' | 'tools'
+     */
+    function renderProjects(filter = 'all') {
+      const grid = document.getElementById('projectsGrid');
+      if (!grid) return;
+
+      try {
+        const filtered =
+          filter === 'all'
+            ? PROJECTS_DATA
+            : PROJECTS_DATA.filter((project) => project.category === filter);
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">
+              No projects found in this category.
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map(
+            (project) => `
+              <article class="group bg-slate-50 hover:bg-white rounded-2xl border border-slate-200/90 hover:border-indigo-300 p-6 flex flex-col justify-between transition-all shadow-2xs hover:shadow-md">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700">
+                      ${escapeHtml(project.categoryLabel)}
+                    </span>
+                  </div>
+                  <h3 class="text-lg font-bold text-navy-900 group-hover:text-indigo-600 transition-colors">
+                    ${escapeHtml(project.title)}
+                  </h3>
+                  <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                    ${escapeHtml(project.summary)}
+                  </p>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-slate-200/70">
+                  <div class="flex flex-wrap gap-1.5 mb-4">
+                    ${project.tech
+                      .map(
+                        (item) =>
+                          `<span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-600">${escapeHtml(item)}</span>`
+                      )
+                      .join('')}
+                  </div>
+                  <div class="flex items-center justify-between text-xs sm:text-sm font-semibold">
+                    <a href="${escapeAttr(project.demoUrl)}" class="text-indigo-600 hover:text-indigo-700">
+                      Live Demo &rarr;
+                    </a>
+                    <a href="${escapeAttr(project.repoUrl)}" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-navy-900">
+                      Source Code
+                    </a>
+                  </div>
+                </div>
+              </article>
+            `
+          )
+          .join('');
+      } catch (err) {
+        grid.innerHTML = '<p class="text-sm text-rose-600">Unable to load projects.</p>';
+      }
+    }
+
+    /**
+     * Sets up interactive project category filter buttons.
+     */
+    function initProjectFilters() {
+      const filterGroup = document.getElementById('projectFilters');
+      if (!filterGroup) return;
+
+      filterGroup.addEventListener('click', (event) => {
+        const button = event.target.closest('.filter-btn');
+        if (!button) return;
+
+        const selectedFilter = button.getAttribute('data-filter') || 'all';
+
+        // Update active button styles
+        filterGroup.querySelectorAll('.filter-btn').forEach((btn) => {
+          const isSelected = btn === button;
+          btn.classList.toggle('active', isSelected);
+          btn.classList.toggle('bg-indigo-600', isSelected);
+          btn.classList.toggle('text-white', isSelected);
+          btn.classList.toggle('shadow-xs', isSelected);
+          btn.classList.toggle('bg-slate-100', !isSelected);
+          btn.classList.toggle('text-slate-700', !isSelected);
+        });
+
+        renderProjects(selectedFilter);
+      });
+    }
+
+    /**
+     * Sets up mobile navigation menu toggle and closes on link click.
+     */
+    function initMobileMenu() {
+      const btn = document.getElementById('mobileMenuBtn');
+      const menu = document.getElementById('mobileMenu');
+      const iconOpen = document.getElementById('menuIconOpen');
+      const iconClose = document.getElementById('menuIconClose');
+
+      if (!btn || !menu) return;
+
+      btn.addEventListener('click', () => {
+        const isOpen = !menu.classList.contains('hidden');
+        menu.classList.toggle('hidden', isOpen);
+        btn.setAttribute('aria-expanded', String(!isOpen));
+        iconOpen?.classList.toggle('hidden', !isOpen);
+        iconClose?.classList.toggle('hidden', isOpen);
+      });
+
+      menu.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          menu.classList.add('hidden');
+          btn.setAttribute('aria-expanded', 'false');
+          iconOpen?.classList.remove('hidden');
+          iconClose?.classList.add('hidden');
+        });
+      });
+    }
+
+    /**
+     * Sets up client-side contact form validation, feedback banner, and email copy helper.
+     */
+    function initContactForm() {
+      const form = document.getElementById('contactForm');
+      const feedback = document.getElementById('formFeedback');
+      const copyBtn = document.getElementById('copyEmailBtn');
+
+      const showFeedback = (message, isSuccess) => {
+        if (!feedback) return;
+        feedback.textContent = message;
+        feedback.className = isSuccess
+          ? 'rounded-xl px-4 py-3 text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200'
+          : 'rounded-xl px-4 py-3 text-sm font-medium bg-rose-50 text-rose-800 border border-rose-200';
+        feedback.classList.remove('hidden');
+      };
+
+      if (form) {
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+
+          const name = document.getElementById('senderName')?.value.trim() || '';
+          const email = document.getElementById('senderEmail')?.value.trim() || '';
+          const message = document.getElementById('senderMessage')?.value.trim() || '';
+
+          if (!name || !email || !message) {
+            showFeedback('Please fill in your name, email address, and message.', false);
+            return;
+          }
+
+          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailPattern.test(email)) {
+            showFeedback('Please enter a valid email address.', false);
+            return;
+          }
+
+          // Connect this form to your preferred backend/form endpoint (e.g., Formspree or serverless function)
+          showFeedback(`Thanks, ${name}! Your message has been prepared for submission.`, true);
+          form.reset();
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          // CUSTOMIZE: Match this email address with your contact email above
+          const emailToCopy = 'alex.morgan@example.com';
+          try {
+            const tempInput = document.createElement('input');
+            tempInput.value = emailToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showFeedback(`Copied ${emailToCopy} to clipboard.`, true);
+          } catch (err) {
+            showFeedback(`Email: ${emailToCopy}`, true);
+          }
+        });
+      }
+    }
+
+    /**
+     * Escapes HTML special characters to prevent XSS when rendering dynamic text.
+     */
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * Escapes attribute values safely.
+     */
+    function escapeAttr(value) {
+      return escapeHtml(value);
+    }
+
+    // Initialize all sections and interactive controls on DOM ready
+    document.addEventListener('DOMContentLoaded', () => {
+      const yearEl = document.getElementById('copyrightYear');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      renderSkills();
+      renderProjects('all');
+      initProjectFilters();
+      initMobileMenu();
+      initContactForm();
+    });
+  </script>
+</body>
+</html>
